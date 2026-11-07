@@ -117,9 +117,6 @@
 .legal-body .confirmed-actions .button.primary{color:#000}
 .legal-body .confirmed-actions .button.outline{color:var(--ink)}
 
-/* Hero system boot */
-.hero-scan{position:absolute;top:0;bottom:0;left:0;width:2px;z-index:1;opacity:0;pointer-events:none;background:var(--blue);box-shadow:0 0 18px 4px #00a3ff80,0 0 60px 12px #00a3ff26}
-
 /* System rail: Focus → Track → Learn → Adapt */
 .system-rail{position:relative;height:2px;margin-top:56px;background:#ffffff1f;border-radius:2px;overflow:hidden}
 .system-rail-fill{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--copper))}
@@ -909,6 +906,17 @@ nav a[aria-current=page]{color:var(--copper)}
 }
 /* Phones: helmet starts inside the bar (no top clipping) and overhangs only the bottom */
 @media(max-width:767px){.header-helmet{top:8px;transform:translateX(-50%);width:52px;height:70px}}
+/* Desktop: bar spans the screen with the same small gap at each end as at the top */
+@media(min-width:768px){.header-inner{width:calc(100% - 2 * var(--bar-gap))}}
+/* Tablets: same header as phones */
+@media(min-width:768px) and (max-width:1023px),(pointer:coarse) and (min-width:768px) and (max-width:1366px){
+:root{--bar-gap:8px;--header-height:68px}
+.site-header,.site-header.is-scrolled{padding-top:0}
+.header-inner{width:100%;height:var(--header-height);gap:18px;border-radius:0;border-width:0 0 1px;padding-inline:16px}
+.site-header.is-scrolled .header-inner{border-color:#ffffff1f}
+.header-helmet{top:8px;transform:translateX(-50%);width:52px;height:70px}
+.header-inner>.header-cta{display:none}
+}
 
 /* The First Drop: featured-tile grid with All/Tees/Hoodies filter (layout from Alt 2), on black.
    Official helmet art sits right; the official Z mirrors it on the left. */
@@ -1049,3 +1057,57 @@ nav a[aria-current=page]{color:var(--copper)}
 @media(hover:hover) and (pointer:fine){.is-chips button:not([aria-pressed=true]):hover{border-color:var(--copper)}}
 @media(max-width:560px){.input-sheet[open]{--cut:18px;margin:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}
 @media(prefers-reduced-motion:reduce){.input-sheet[open]{animation:none}}
+
+/* ---- Drop 1 lineup (2026-11-06): no featured tile. Nine numbered spec plates in a staggered 3-lane grid,
+   alternating coloured / black tees. Each coloured tee glows in its own colour; black tees glow Nitro. ---- */
+.drop-count{font-family:Conthrax,var(--heading);font-size:13px;letter-spacing:.22em;line-height:1.5;color:var(--muted);text-align:right;margin:0}
+.drop-count b{display:block;font-size:64px;line-height:.9;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px var(--copper)}
+.drop-lineup{grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 24px;padding-bottom:24px}
+.drop-lineup .drop-card{--glow:color-mix(in srgb,var(--tint) 62%,transparent)}
+.drop-lineup .drop-card.is-black{--glow:#fb560738}
+.drop-lineup .drop-media{aspect-ratio:4/5;--cut:22px;background:radial-gradient(80% 62% at 50% 56%,var(--glow),transparent 72%),linear-gradient(180deg,#151515,#090909);box-shadow:inset 0 0 0 1px #ffffff12;transition:transform 500ms var(--ease-out),box-shadow 300ms ease}
+.drop-lineup .drop-media::before{content:"";position:absolute;left:0;top:0;height:3px;width:34%;z-index:3;background:var(--copper);transition:width 600ms var(--ease-out)}
+.drop-lineup .is-colour .drop-media::before{background:color-mix(in srgb,var(--tint) 75%,#fff)}
+.drop-lineup .drop-media img{z-index:1;inset:9% 8% 7%;width:84%;height:84%}
+.drop-no{position:absolute;right:5%;bottom:1%;z-index:0;font:600 clamp(64px,7vw,124px)/.8 Conthrax,var(--heading);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px #ffffff1c;pointer-events:none;transition:-webkit-text-stroke-color 300ms ease}
+.drop-tag{position:absolute;left:18px;top:18px;z-index:2;display:flex;align-items:center;gap:10px;font:700 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#ffffffc8}
+.drop-tag b{font-family:Conthrax,var(--heading);font-weight:600;color:var(--copper);letter-spacing:.08em}
+.drop-flip{position:absolute;left:18px;bottom:16px;z-index:2;font:700 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#ffffff70;transition:color 250ms ease}
+.drop-colour{display:flex;align-items:center;gap:9px;font:500 16px/1.4 var(--body);color:var(--muted);margin:2px 0 8px}
+.drop-colour i{width:12px;height:12px;flex:none;box-shadow:inset 0 0 0 1px #ffffff55;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+@media(min-width:821px){.drop-lineup .drop-card:nth-child(2n){margin-top:64px}}   /* lanes 2 and 4 drop: every row has the same rhythm */
+@media(hover:hover) and (pointer:fine){
+  .drop-lineup .drop-media:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px #ffffff30,0 24px 50px -24px var(--glow)}
+  .drop-lineup .drop-media:hover::before{width:100%}
+  .drop-lineup .drop-media:hover .drop-no{-webkit-text-stroke-color:#fb560766}
+  .drop-lineup .drop-media:hover .drop-flip{color:#fff}
+}
+@media(max-width:1100px){.drop-lineup{gap:44px 20px}}
+@media(max-width:820px){.drop-lineup{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.drop-lineup .drop-card:nth-child(2n){margin-top:40px}.drop-tag{left:12px;top:12px;font-size:10px;letter-spacing:.16em;gap:7px}.drop-flip{left:12px;bottom:10px;font-size:10px}.drop-count b{font-size:46px}.drop-lineup .drop-media{--cut:16px}}
+@media(max-width:479px){.drop-tag{flex-direction:column;align-items:flex-start;gap:5px}.drop-count{display:none}}
+@media(prefers-reduced-motion:reduce){.drop-lineup .drop-media,.drop-lineup .drop-media::before{transition:none}}
+
+/* Stacked card: two colourways of the Core tee in one plate. The front tee sits left, the other offset behind it. */
+.drop-lineup .is-stack .drop-media{background:radial-gradient(60% 55% at 34% 60%,#fb560733,transparent 70%),radial-gradient(60% 55% at 70% 46%,color-mix(in srgb,var(--tint) 65%,transparent),transparent 72%),linear-gradient(180deg,#151515,#090909)}
+.drop-lineup .drop-media img.stack-tee{inset:auto;width:66%;height:auto;top:14%;transition:transform 600ms var(--ease-out),opacity 400ms ease,filter 400ms ease;filter:brightness(.62);opacity:.85;transform:scale(.92)}
+.drop-lineup .drop-media img.stack-tee[data-pos="0"]{left:3%;top:17%}
+.drop-lineup .drop-media img.stack-tee[data-pos="1"]{left:31%;top:9%}
+.drop-lineup .drop-media img.stack-tee.is-front{z-index:2;filter:none;opacity:1;transform:none}
+.drop-small,.drop-no small{font-size:.42em;letter-spacing:0;margin-left:.06em}
+.stack-colours{display:grid;gap:6px;width:100%}
+.stack-colour{display:flex;flex-direction:column;align-items:flex-start}
+.stack-colour .drop-colour{background:none;border:0;padding:0;margin:0 0 4px;cursor:pointer;text-align:left;transition:color 200ms ease}
+.stack-colour .drop-colour b{font:600 12px/1 Conthrax,var(--heading);color:var(--copper);margin-right:2px}
+.stack-colour:not(.is-front) .drop-colour{color:#ffffff66}
+.stack-colour .drop-colour:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:820px){.drop-lineup .drop-media img.stack-tee{width:70%}}
+@media(prefers-reduced-motion:reduce){.drop-lineup .drop-media img.stack-tee{transition:none}}
+
+/* Release board (desktop): the list shows 9 rows and scrolls for more, so adding releases never makes the featured box taller. */
+@media(min-width:1024px){.rb-list li{flex:none}.rb-list{max-height:calc(9 * 67px)}}
+
+/* MBFHM lat-pulldown hero (Nov 7): athlete sits right of centre, so every crop keeps him and the back print in frame */
+@media(max-width:767px){.hero-photo{object-position:66% 0}}
+@media(min-width:768px) and (max-width:1023px) and (orientation:portrait){.hero-photo{object-position:66% 0}}
+@media(min-width:1024px),(min-width:768px) and (orientation:landscape){.hero-photo{object-position:45% 20%}}
+@media(min-width:768px) and (max-width:1366px) and (orientation:landscape){.hero-photo{object-position:72% 20%}}

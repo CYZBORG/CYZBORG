@@ -1,8 +1,59 @@
 {
   "albums": [
     {
-      "id": "mbd",
+      "id": "ssmc",
       "label": "NEW RELEASE • TWO-TRACK RELEASE",
+      "type": "Two-track release",
+      "titleText": "STRONGER. SMARTER. MORE CAPABLE.",
+      "coverUrl": "/album-ssmc.jpg",
+      "spotifyUrl": "https://open.spotify.com/album/4XVSy7zmlWYXqy6kl3Pbej",
+      "youtubeUrl": "https://music.youtube.com/watch?v=mIm7Y7dA-cI",
+      "appleUrl": "https://music.apple.com/us/album/stronger-smarter-more-capable-single/6831425869",
+      "embedUrl": "https://open.spotify.com/embed/album/4XVSy7zmlWYXqy6kl3Pbej?utm_source=generator&theme=0",
+      "description": [
+        "Some people work out to stay healthy. Others develop a slightly concerning relationship with heavy objects.",
+        "STRONGER. SMARTER. MORE CAPABLE. is a two-track dose of obsession, questionable sanity, and the kind of dedication that makes normal people wonder what the fuck is wrong with you.",
+        "It’s about enjoying the punishment, getting a little too excited about training, and eventually realizing all that ridiculous effort is actually paying off.",
+        "Because there’s a difference between going to the gym and being the kind of person who can’t stop thinking about going to the gym.",
+        "Two tracks. One mentality."
+      ],
+      "tracks": [
+        {
+          "id": "ssmc-1",
+          "number": "01",
+          "name": "TRAIN INSANE",
+          "spotifyUrl": "https://open.spotify.com/track/7ETotAizPcAMemi0wPRNNR",
+          "youtubeUrl": "https://music.youtube.com/watch?v=mIm7Y7dA-cI",
+          "appleUrl": "https://music.apple.com/us/song/train-insane/6831425870",
+          "embedUrl": "https://open.spotify.com/embed/track/7ETotAizPcAMemi0wPRNNR?utm_source=generator&theme=0",
+          "description": [
+            "There’s enjoying the gym, and then there’s whatever the fuck this is.",
+            "TRAIN INSANE gets inside the head of someone whose relationship with lifting has become a little unhealthy. Thinking about the next workout before the current one is over. Getting pissed when something interrupts training. Looking forward to doing something most people would consider punishment.",
+            "Some call it dedication. Others might recommend professional help.",
+            "Either way, the weights aren’t going to lift themselves."
+          ]
+        },
+        {
+          "id": "ssmc-2",
+          "number": "02",
+          "name": "THIS SHIT IS WORKING",
+          "spotifyUrl": "https://open.spotify.com/track/2yy0ryNA3LRACNfB1Sbgyc",
+          "youtubeUrl": "https://music.youtube.com/watch?v=JBOVeRr4fSY",
+          "appleUrl": "https://music.apple.com/us/song/this-shit-is-working/6831425871",
+          "embedUrl": "https://open.spotify.com/embed/track/2yy0ryNA3LRACNfB1Sbgyc?utm_source=generator&theme=0",
+          "description": [
+            "You spend months lifting heavy shit, sweating through your clothes, and questioning your life choices. Then one day, you catch yourself in the mirror and realize something.",
+            "Holy shit. It’s actually working.",
+            "THIS SHIT IS WORKING is about that moment when all the training, soreness, and questionable decisions start showing results. Shirts fit differently. The weights feel lighter. People start noticing.",
+            "Turns out being a little obsessed has its benefits.",
+            "And now you’ve got another reason to keep going."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbd",
+      "label": "TWO-TRACK RELEASE",
       "type": "Two-track release",
       "titleText": "MANIAC BY DESIGN",
       "coverUrl": "/album-mbd.jpg",

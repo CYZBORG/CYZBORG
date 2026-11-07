@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const EXPO = "expo.out";
-const BOOTED = "cyzborg-booted";
 
 // Everything is visible by default. Motion only hides content after this script runs,
 // so a failed script never leaves the page blank.
@@ -17,11 +16,11 @@ export function useSiteMotion(root:RefObject<HTMLElement|null>){
       const mm=gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)",()=>{
-        const stopBoot=heroBoot();
+        helmetStrike();
         heroDepth();
         choreography();
         const stopRail=systemRail(false);
-        return ()=>{stopBoot?.();stopRail?.();};
+        return ()=>{stopRail?.();};
       });
       // Reduced motion: no movement, but the System pillars still switch on as you reach them.
       mm.add("(prefers-reduced-motion: reduce)",()=>systemRail(true));
@@ -30,25 +29,19 @@ export function useSiteMotion(root:RefObject<HTMLElement|null>){
   },[root]);
 }
 
-// Focal moment: a scan line crosses the campaign, bringing the photo into focus
-// and uncovering the official slogan artwork as it passes. Once per visit.
-function heroBoot(){
-  let seen=false;
-  try{seen=sessionStorage.getItem(BOOTED)==="1";}catch{}
-  if(seen)return;
-  const scan=document.querySelector<HTMLElement>(".hero-scan");
-  if(!scan)return;
-  const tl=gsap.timeline({defaults:{ease:EXPO},onComplete:()=>{try{sessionStorage.setItem(BOOTED,"1");}catch{}}});
-  tl.set(scan,{opacity:1,xPercent:0,left:"0%"})
-    .fromTo(".hero-photo",{filter:"brightness(0.35) blur(10px)",scale:1.04},{filter:"brightness(1) blur(0px)",scale:1,duration:1.3,ease:"power2.inOut",clearProps:"filter,scale"},0)
-    .fromTo(scan,{left:"0%"},{left:"100%",duration:1.1,ease:"power2.inOut"},0.1)
-    .from(".hero-artwork",{clipPath:"inset(0 100% 0 0)",duration:0.9,ease:"power2.inOut"},0.15)
-    .to(scan,{opacity:0,duration:0.3},1.05)
-    .from([".hero-tagline",".hero-actions",".release-note"],{y:18,opacity:0,duration:0.7,stagger:0.08},0.75)
-    .set(".hero-artwork",{clearProps:"clipPath"});
-  // If frames stall (background tab, throttled device), never leave the hero dark.
-  const failsafe=setTimeout(()=>{if(tl.progress()<1)tl.progress(1);},2600);
-  return ()=>clearTimeout(failsafe);
+// Intro, once per visit on the home page: the white simple helmet strikes in on black, then flies toward you
+// and the hero is there. The overlay is in index.html (so nothing flashes first); index.html only adds
+// html.intro when it should play, and a CSS failsafe clears it after 3 s even if this never runs.
+function helmetStrike(){
+  const html=document.documentElement,o=document.getElementById("intro"),h=o?.querySelector("img");
+  if(!html.classList.contains("intro")||!o||!h)return;
+  const done=()=>{html.classList.remove("intro");try{sessionStorage.setItem("cyzborg-intro","1");}catch{}};
+  window.scrollTo(0,0);
+  gsap.timeline({onComplete:done})
+    .fromTo(h,{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.16,ease:"power4.in"},.1)   // strike
+    .to(h,{scale:9,opacity:0,duration:.55,ease:"power3.in"},.5)                                // fly through the visor
+    .to(o,{backgroundColor:"rgba(5,5,5,0)",duration:.4,ease:"power2.out"},.72)
+    .from([".hero-tagline",".release-note",".hero-actions"],{y:14,opacity:0,duration:.6,stagger:.07,ease:EXPO},.85);
 }
 
 // Scrolling away from the hero: the campaign drifts slower than the copy.
@@ -65,9 +58,11 @@ function choreography(){
   gsap.from(".category",{clipPath:"inset(100% 0 0 0)",duration:0.9,ease:EXPO,stagger:0.1,
     scrollTrigger:{trigger:".category-grid",start:"top 98%",once:true}});
 
-  ScrollTrigger.batch(".drop-card",{start:"top 92%",once:true,
-    onEnter:els=>gsap.fromTo(els,{y:32,opacity:0},{y:0,opacity:1,duration:0.7,ease:EXPO,stagger:{each:0.06,amount:0.3},overwrite:true})});
-  gsap.set(".drop-card",{opacity:0});
+  // Lineup cards: each one rises in as it reaches the viewport; lanes are offset slightly so a row arrives left to right.
+  gsap.utils.toArray<HTMLElement>(".drop-card").forEach((card,i)=>{
+    gsap.fromTo(card,{y:32,opacity:0},{y:0,opacity:1,duration:0.7,ease:EXPO,delay:(i%3)*0.07,
+      scrollTrigger:{trigger:card,start:"top 95%",once:true}});
+  });
 
   gsap.utils.toArray<HTMLElement>(".rp-art").forEach(art=>{
     gsap.fromTo(art,{filter:"blur(12px)",scale:.94,opacity:0},{filter:"blur(0px)",scale:1,opacity:1,duration:0.9,ease:EXPO,clearProps:"filter",

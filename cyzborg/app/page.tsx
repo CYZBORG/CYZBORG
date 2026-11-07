@@ -17,21 +17,56 @@ import { useSiteMotion } from "@/components/site-motion";
 
 
 function Brand() {return <><img className="helmet" src="/helmet.svg" alt="" /><img className="wordmark" src="/wordmark-tight.svg" alt="CYZBORG" /></>;}
-type Kind="all"|"tee"|"hoodie";
-const kindOf=(p:typeof products[number]):Kind=>/hoodie/i.test(p.name)?"hoodie":"tee";
-const FILTERS:[string,Kind][]=[["All","all"],["Tees","tee"],["Hoodies","hoodie"]];
 // Shows the back first for designs whose graphic lives on the back; hover reveals the other side.
-const BACK_FIRST=["core-olive-front.png","mbfhm-front.png","dogs-front.png","fyf-front.png","ssmc-front.png","hoodie-bone-front.png","zip-mauve-front.png"];
-function Product({product,featured,index}: {product:typeof products[number];featured:boolean;index:number}) {
+const BACK_FIRST=["mbfhm-front.png","ssmc-front.png","core-olive-front.png"];
+// Lineup card: a numbered spec plate. Coloured tees glow in their own colour, black tees glow Nitro.
+// Grid slots: colourways of the same tee that sit next to each other share one stacked card. Numbers follow products order.
+const slots=products.reduce<{product:typeof products[number];no:string}[][]>((acc,product,i)=>{
+  const item={product,no:String(i+1).padStart(2,"0")},prev=acc[acc.length-1];
+  if(prev&&prev[0].product.name===product.name)prev.push(item);else acc.push([item]);
+  return acc;
+},[]);
+function Product({product,index,no}: {product:typeof products[number];index:number;no:string}) {
   const [open,setOpen]=useState(false);
   const back=BACK_FIRST.includes(product.front);
   const [lead,other]=back?[product.back,product.front]:[product.front,product.back];
-  return <article className={`drop-card${featured?" is-featured":""}`} style={{"--i":index} as CSSProperties}><button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${product.name}, ${product.color}, larger`}><img className="drop-a" src={`/${lead}`} alt={`${product.color} ${product.name}, ${back?"back":"front"}`} loading="lazy"/><img className="drop-b" src={`/${other}`} alt="" aria-hidden="true" loading="lazy"/><span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span></button><div className="drop-info"><h3>{product.name}</h3><p>{product.color}</p><ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/></div>{open&&<ProductViewer product={product} lead={back?"back":"front"} onClose={()=>setOpen(false)}/>}</article>;
+  const dark=product.color==="Black";
+  return <article className={`drop-card ${dark?"is-black":"is-colour"}`} style={{"--i":index,"--tint":product.tint} as CSSProperties}>
+    <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${product.name}, ${product.color}, larger`}>
+      <span className="drop-no" aria-hidden="true">{no}</span>
+      <span className="drop-tag" aria-hidden="true"><b>{no}</b>{product.dept}</span>
+      <img className="drop-a" src={`/${lead}`} alt={`${product.color} ${product.name}, ${back?"back":"front"}`} loading="lazy"/><img className="drop-b" src={`/${other}`} alt="" aria-hidden="true" loading="lazy"/>
+      <span className="drop-flip" aria-hidden="true">{back?"Front":"Back"} ↻</span>
+      <span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
+    </button>
+    <div className="drop-info"><h3>{product.name}</h3><p className="drop-colour"><i style={{background:product.tint}}/>{product.color}</p><ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/></div>
+    {open&&<ProductViewer product={product} lead={back?"back":"front"} onClose={()=>setOpen(false)}/>}
+  </article>;
+}
+// Two colourways of one tee in a single stacked card (Core tee 01 Black + 02 Heather Olive).
+// The lead tee sits in front; hovering the other tee, or tapping its colour, brings it forward. Each colour keeps its own vote.
+function StackCard({items,index}: {items:{product:typeof products[number];no:string}[];index:number}) {
+  const [front,setFront]=useState(0),[open,setOpen]=useState(false);
+  const lead=items[front].product, first=items[0], last=items[items.length-1];
+  return <article className="drop-card is-stack" style={{"--i":index,"--tint":items[1].product.tint} as CSSProperties}>
+    <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${lead.name}, ${lead.color}, larger`}>
+      <span className="drop-no" aria-hidden="true">{first.no}<small>/{last.no}</small></span>
+      <span className="drop-tag" aria-hidden="true"><b>{first.no}/{last.no}</b>{lead.dept}</span>
+      {items.map(({product},k)=><img key={product.front} className={`stack-tee${k===front?" is-front":""}`} data-pos={k} src={`/${product.front}`} alt={k===front?`${product.color} ${product.name}, front`:""} aria-hidden={k!==front} loading="lazy" onMouseEnter={()=>setFront(k)}/>)}
+      <span className="drop-flip" aria-hidden="true">{items.length} colours</span>
+      <span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
+    </button>
+    <div className="drop-info"><h3>{lead.name}</h3>
+      <div className="stack-colours">{items.map(({product,no},k)=><div key={product.front} className={`stack-colour${k===front?" is-front":""}`}>
+        <button type="button" className="drop-colour" aria-pressed={k===front} onClick={()=>setFront(k)}><i style={{background:product.tint}}/><b>{no}</b>{product.color}</button>
+        <ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/>
+      </div>)}</div>
+    </div>
+    {open&&<ProductViewer product={lead} lead={BACK_FIRST.includes(lead.front)?"back":"front"} onClose={()=>setOpen(false)}/>}
+  </article>;
 }
 function Collection(){
-  const [filter,setFilter]=useState<Kind>("all"),[dealt,setDealt]=useState(false);
-  const list=filter==="all"?products:products.filter(p=>kindOf(p)===filter);
-  return <section id="apparel" className="collection"><img className="collection-brand-art" src="/helmet.svg" alt="" aria-hidden="true" loading="lazy"/><img className="collection-z-art" src="/z-mark.svg" alt="" aria-hidden="true" loading="lazy"/><div className="shell"><div className="section-heading drop-heading"><div><h2><span className="brand-blue">THE</span> FIRST <span className="brand-copper">DROP</span></h2><p className="collection-date drop-date">COLLECTION PREVIEW (CONCEPTS) <span>/</span> EARLY 2027 <span>/</span> <em>VOTE FOR WHAT YOU’D WEAR AND HELP DECIDE WHAT GETS MADE.</em></p></div><div className="drop-filter" role="group" aria-label="Filter apparel">{FILTERS.map(([label,k])=><button key={k} aria-pressed={filter===k} onClick={()=>{setFilter(k);setDealt(true);}}>{label}<span>{k==="all"?products.length:products.filter(p=>kindOf(p)===k).length}</span></button>)}</div></div><div className={`drop-grid${dealt?" is-dealt":""}`} key={filter}>{list.map((p,i)=><Product key={p.front} product={p} index={i} featured={filter!=="hoodie"&&i===0}/>)}</div></div></section>;
+  return <section id="apparel" className="collection"><img className="collection-brand-art" src="/helmet.svg" alt="" aria-hidden="true" loading="lazy"/><img className="collection-z-art" src="/z-mark.svg" alt="" aria-hidden="true" loading="lazy"/><div className="shell"><div className="section-heading drop-heading"><div><h2><span className="brand-blue">THE</span> FIRST <span className="brand-copper">DROP</span></h2><p className="collection-date drop-date">COLLECTION PREVIEW (CONCEPTS) <span>/</span> EARLY 2027 <span>/</span> <em>VOTE FOR WHAT YOU’D WEAR AND HELP DECIDE WHAT GETS MADE.</em></p></div><p className="drop-count" aria-hidden="true"><b>{String(products.length).padStart(2,"0")}</b> TEES<br/>DROP 1</p></div><div className="drop-grid drop-lineup">{slots.map((s,i)=>s.length>1?<StackCard key={s[0].product.front} items={s} index={i}/>:<Product key={s[0].product.front} product={s[0].product} index={i} no={s[0].no}/>)}</div></div></section>;
 }
 export default function Home(){
   const [email,setEmail]=useState("");
@@ -45,7 +80,7 @@ export default function Home(){
   return <AudioDockProvider><main id="top" ref={pageRef}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader/>
-    <section className="hero" id="main-content"><img className="hero-photo" src="/campaign-hero.webp" width={1774} height={887} alt="An athlete performing a cable curl in a black CYZBORG tee with headphones and a fitness watch" fetchPriority="high"/><div className="hero-shade"/><div className="hero-scan" aria-hidden="true"/><div className="shell hero-inner"><div className="hero-copy"><HeroSlogan/><p className="hero-tagline">GRAPHIC T-SHIRTS &amp; GYMWEAR</p><p className="release-note">COMING IN 2027</p><div className="hero-actions"><a className="button primary" href="#apparel">LAUNCH</a><a className="button outline" href="#music">AUDIO <Play size={14} fill="currentColor"/></a></div></div></div></section>
+    <section className="hero" id="main-content"><img className="hero-photo" src="/hero-mbfhm.webp" width={2000} height={1000} alt="An athlete at the lat pulldown, seen from behind, wearing the heather charcoal CYZBORG MBFHM tee with the My Body Fucking Hates Me back print" fetchPriority="high"/><div className="hero-shade"/><div className="shell hero-inner"><div className="hero-copy"><HeroSlogan/><p className="hero-tagline">GRAPHIC T-SHIRTS &amp; GYMWEAR</p><p className="release-note">COMING IN 2027</p><div className="hero-actions"><a className="button primary" href="#apparel">LAUNCH</a><a className="button outline" href="#music">AUDIO <Play size={14} fill="currentColor"/></a></div></div></div></section>
     <section className="category-grid" aria-label="Explore CYZBORG">
       <a href="#apparel" className="category apparel-panel"><span className="apparel-media" aria-hidden="true"><img src="/apparel-original.jpg" alt="" loading="lazy"/><img className="bench-correction" src="/apparel-adjustable-bench.jpg" alt="" loading="lazy"/></span><div><h2>APPAREL</h2><p>GRAPHIC T-SHIRTS<br/>&amp; GYMWEAR</p><ArrowUpRight className="category-arrow" aria-hidden="true"/></div></a>
       <a href="#music" className="category music-panel"><img src="/branded-headphones.jpg" alt="" loading="lazy"/><div><h2>MUSIC</h2><p>NOW STREAMING ON<br/>MAJOR PLATFORMS.</p><ArrowUpRight className="category-arrow" aria-hidden="true"/></div></a>
