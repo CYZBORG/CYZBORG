@@ -8,7 +8,6 @@ import Mission from "@/components/mission";
 import ProductViewer from "@/components/product-viewer";
 import SiteHeader from "@/components/site-header";
 import { products } from "@/app/products";
-import ShirtVote from "@/components/shirt-vote";
 import OwnerLink from "@/components/owner-link";
 import HeroSlogan from "@/components/hero-slogan";
 import { AudioDockProvider } from "@/components/audio-dock";
@@ -31,7 +30,7 @@ function Product({product,index,no}: {product:typeof products[number];index:numb
   const back=BACK_FIRST.includes(product.front);
   const [lead,other]=back?[product.back,product.front]:[product.front,product.back];
   const dark=product.color==="Black";
-  return <article className={`drop-card ${dark?"is-black":"is-colour"}`} style={{"--i":index,"--tint":product.tint} as CSSProperties}>
+  return <article id={`tee-${product.front.replace(/\.png$/,"")}`} className={`drop-card ${dark?"is-black":"is-colour"}`} style={{"--i":index,"--tint":product.tint} as CSSProperties}>
     <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${product.name}, ${product.color}, larger`}>
       <span className="drop-no" aria-hidden="true">{no}</span>
       <span className="drop-tag" aria-hidden="true"><b>{no}</b>{product.dept}</span>
@@ -39,16 +38,16 @@ function Product({product,index,no}: {product:typeof products[number];index:numb
       <span className="drop-flip" aria-hidden="true">{back?"Front":"Back"} ↻</span>
       <span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
     </button>
-    <div className="drop-info"><h3>{product.name}</h3><p className="drop-colour"><i style={{background:product.tint}}/>{product.color}</p><ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/></div>
+    <div className="drop-info"><h3>{product.name}</h3><p className="drop-colour"><i style={{background:product.tint}}/>{product.color}</p></div>
     {open&&<ProductViewer product={product} lead={back?"back":"front"} onClose={()=>setOpen(false)}/>}
   </article>;
 }
 // Two colourways of one tee in a single stacked card (Core tee 01 Black + 02 Heather Olive).
-// The lead tee sits in front; hovering the other tee, or tapping its colour, brings it forward. Each colour keeps its own vote.
+// The lead tee sits in front; hovering the other tee, or tapping its colour, brings it forward.
 function StackCard({items,index}: {items:{product:typeof products[number];no:string}[];index:number}) {
   const [front,setFront]=useState(0),[open,setOpen]=useState(false);
   const lead=items[front].product, first=items[0], last=items[items.length-1];
-  return <article className="drop-card is-stack" style={{"--i":index,"--tint":items[1].product.tint} as CSSProperties}>
+  return <article id={`tee-${first.product.front.replace(/\.png$/,"")}`} className="drop-card is-stack" style={{"--i":index,"--tint":items[1].product.tint} as CSSProperties}>
     <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${lead.name}, ${lead.color}, larger`}>
       <span className="drop-no" aria-hidden="true">{first.no}<small>/{last.no}</small></span>
       <span className="drop-tag" aria-hidden="true"><b>{first.no}/{last.no}</b>{lead.dept}</span>
@@ -59,14 +58,13 @@ function StackCard({items,index}: {items:{product:typeof products[number];no:str
     <div className="drop-info"><h3>{lead.name}</h3>
       <div className="stack-colours">{items.map(({product,no},k)=><div key={product.front} className={`stack-colour${k===front?" is-front":""}`}>
         <button type="button" className="drop-colour" aria-pressed={k===front} onClick={()=>setFront(k)}><i style={{background:product.tint}}/><b>{no}</b>{product.color}</button>
-        <ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/>
       </div>)}</div>
     </div>
     {open&&<ProductViewer product={lead} lead={BACK_FIRST.includes(lead.front)?"back":"front"} onClose={()=>setOpen(false)}/>}
   </article>;
 }
 function Collection(){
-  return <section id="apparel" className="collection"><img className="collection-brand-art" src="/helmet.svg" alt="" aria-hidden="true" loading="lazy"/><img className="collection-z-art" src="/z-mark.svg" alt="" aria-hidden="true" loading="lazy"/><div className="shell"><div className="section-heading drop-heading"><div><h2><span className="brand-blue">THE</span> FIRST <span className="brand-copper">DROP</span></h2><p className="collection-date drop-date">COLLECTION PREVIEW (CONCEPTS) <span>/</span> EARLY 2027 <span>/</span> <em>VOTE FOR WHAT YOU’D WEAR AND HELP DECIDE WHAT GETS MADE.</em></p></div><p className="drop-count" aria-hidden="true"><b>{String(products.length).padStart(2,"0")}</b> TEES<br/>DROP 1</p></div><div className="drop-grid drop-lineup">{slots.map((s,i)=>s.length>1?<StackCard key={s[0].product.front} items={s} index={i}/>:<Product key={s[0].product.front} product={s[0].product} index={i} no={s[0].no}/>)}</div></div></section>;
+  return <section id="apparel" className="collection"><img className="collection-brand-art" src="/helmet.svg" alt="" aria-hidden="true" loading="lazy"/><img className="collection-z-art" src="/z-mark.svg" alt="" aria-hidden="true" loading="lazy"/><div className="shell"><div className="section-heading drop-heading"><div><h2><span className="brand-blue">THE</span> FIRST <span className="brand-copper">DROP</span></h2><p className="collection-date drop-date">COLLECTION PREVIEW (CONCEPTS) <span>/</span> EARLY 2027</p></div><p className="drop-count" aria-hidden="true"><b>{String(products.length).padStart(2,"0")}</b> TEES<br/>DROP 1</p></div><div className="drop-grid drop-lineup">{slots.map((s,i)=>s.length>1?<StackCard key={s[0].product.front} items={s} index={i}/>:<Product key={s[0].product.front} product={s[0].product} index={i} no={s[0].no}/>)}</div></div></section>;
 }
 export default function Home(){
   const [email,setEmail]=useState("");
