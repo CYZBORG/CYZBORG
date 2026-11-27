@@ -1180,3 +1180,11 @@ nav a[aria-current=page]{color:var(--copper)}
 a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 @media(hover:hover){a.xmenu-subitem:hover{color:var(--copper)}}
 @media(prefers-reduced-motion:reduce){.dd-col,.dd-fly,.hp,.xmenu-sub{animation:none}}
+/* Nav buttons on the left, right after the wordmark; Account / Search / Cart stay right */
+.header-right{display:contents}
+.header-inner .desktop-nav{margin-left:clamp(20px,2.2vw,40px)}
+.header-icons{margin-left:auto}
+@media(max-width:1499px){.header-inner .desktop-nav{display:none}.header-right .menu-button{display:flex}.header-icon span{display:none}.header-icon{min-width:44px;min-height:44px;justify-content:center}.header-icons .hi:first-child{display:none}}
+@media(min-width:1500px) and (max-width:1799px){.header-wordmark .wordmark{width:200px;height:58px}}
+.dd:first-child .dd-panel{left:-20px}
+.header-right .menu-button{margin-left:0}
