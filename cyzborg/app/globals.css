@@ -1111,3 +1111,66 @@ nav a[aria-current=page]{color:var(--copper)}
 @media(min-width:768px) and (max-width:1023px) and (orientation:portrait){.hero-photo{object-position:66% 0}}
 @media(min-width:1024px),(min-width:768px) and (orientation:landscape){.hero-photo{object-position:45% 20%}}
 @media(min-width:768px) and (max-width:1366px) and (orientation:landscape){.hero-photo{object-position:72% 20%}}
+
+/* ============ Header menu: 1st Phorm-style dropdown groups ============ */
+.dd-list{display:flex;align-items:center;gap:clamp(18px,1.8vw,30px);list-style:none;margin:0;padding:0}
+.dd{position:relative}
+.dd-trigger{display:inline-flex;align-items:center;gap:6px;padding:10px 0;border:0;background:none;color:#fff;font:700 15px/1 var(--body);letter-spacing:.08em;cursor:pointer;transition:color 160ms ease}
+.dd-trigger svg{transition:transform 220ms cubic-bezier(.16,1,.3,1)}
+.dd.is-open .dd-trigger{color:var(--copper)}
+.dd.is-open .dd-trigger svg{transform:rotate(180deg)}
+.dd-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+/* panel hangs below the bar; the padding bridge keeps hover alive while moving down */
+.dd-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:22px;min-width:250px;z-index:5}
+.dd-panel[hidden]{display:none}
+.dd-panel>ul,.dd-panel>.dd-note{background:#0a0d12f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dd-panel>ul{list-style:none;margin:0;padding:8px;border:1px solid #ffffff1f;border-radius:0 0 12px 12px;box-shadow:0 20px 50px #000c;animation:dd-in 200ms cubic-bezier(.16,1,.3,1)}
+.dd-panel>ul:first-child{border-radius:12px}
+.dd-note{margin:0;padding:12px 16px 4px;border:1px solid #ffffff1f;border-bottom:0;border-radius:12px 12px 0 0;font:700 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.dd-item{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:8px;font:600 16px/1.2 var(--body);color:#e8eaed;white-space:nowrap;transition:background 160ms ease,color 160ms ease}
+@media(hover:hover){a.dd-item:hover{background:#ffffff0d;color:var(--copper)}}
+a.dd-item[aria-current=page]{color:var(--copper)}
+.dd-item.is-soon{color:#7c828a}
+.dd-item small,.xmenu-subitem small{font:700 9px/1 var(--body);letter-spacing:.1em;padding:3px 5px;border-radius:3px;background:#fb560724;color:var(--copper)}
+.dd-item:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@keyframes dd-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* labelled icon, like Account / Search / Cart */
+.header-icon{display:inline-flex;flex-direction:column;align-items:center;gap:5px;padding:4px 6px;color:#fff;font:700 11px/1 var(--body);letter-spacing:.06em;transition:color 160ms ease}
+@media(hover:hover){.header-icon:hover{color:var(--copper)}}
+.header-icon:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+@media(max-width:1599px){.header-inner>.header-icon{display:none}}
+
+/* full-screen menu: the same four groups as accordions */
+.xmenu-group{width:100%;justify-content:space-between;align-items:center;border:0;background:none;text-align:left;cursor:pointer}
+.xmenu-chev{width:.7em;height:.7em;flex:none;transition:transform 240ms cubic-bezier(.16,1,.3,1)}
+.xmenu-groups li.is-open .xmenu-chev{transform:rotate(180deg);color:var(--copper)}
+.xmenu-groups li.is-open .xmenu-group{color:var(--copper)}
+.xmenu-sub{list-style:none;margin:0 0 clamp(8px,1.6dvh,16px);padding:0;display:grid;animation:dd-in 240ms cubic-bezier(.16,1,.3,1)}
+.xmenu-groups .xmenu-sub li{border:0}
+.xmenu-note{padding:4px 0 6px;font:700 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.xmenu-subitem{display:flex;align-items:center;gap:10px;min-height:44px;font:600 clamp(17px,4.6vw,22px)/1.2 var(--body);color:#e8eaed}
+.xmenu-subitem.is-soon{color:#7c828a}
+a.xmenu-subitem[aria-current=page]{color:var(--copper)}
+@media(hover:hover){a.xmenu-subitem:hover{color:var(--copper)}}
+@media(prefers-reduced-motion:reduce){.dd-panel>ul,.xmenu-sub{animation:none}}
+
+/* ============ Cold Season frost (header, seasonal) ============ */
+.site-header.is-cold .header-helmet img{filter:drop-shadow(0 0 10px #cfe9ff59) drop-shadow(0 6px 14px #000a)}
+.site-header.is-cold.is-scrolled .header-inner{position:relative;background:
+  linear-gradient(180deg,#dff1ff1f 0,#dff1ff00 38%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .93 0 0 0 0 1 0 0 0 1.6 -1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+  rgba(6,10,16,.9);
+  border-color:#cfe9ff4d;box-shadow:0 12px 30px #0009,inset 0 1px 0 #eaf6ff73,inset 0 -1px 0 #9fd2ff26;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* icicles hanging from the bar's bottom edge */
+.site-header.is-cold .header-inner:after{content:"";position:absolute;left:14px;right:14px;top:100%;height:16px;pointer-events:none;opacity:0;transition:opacity 300ms ease;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f2faff' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23a9d6ff' stop-opacity='.15'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 0h120v1.5H0zM6 1l2 7 2-7zM17 1l1.6 11L20 1zM29 1l1.5 5L32 1zM41 1l2 9 2-9zM55 1l1.3 4L58 1zM66 1l2 13 2-13zM80 1l1.5 6L83 1zM92 1l1.8 9L95 1zM104 1l1.4 4L107 1zM113 1l2 8 2-8z'/%3E%3C/svg%3E") repeat-x 0 0/120px 16px;
+  filter:drop-shadow(0 2px 3px #9fd2ff40)}
+.site-header.is-cold.is-scrolled .header-inner:after{opacity:1}
+@media(max-width:767px){.site-header.is-cold .header-inner:after{left:0;right:0}}
+/* light snowfall drifting through the bar */
+.site-header.is-cold.is-scrolled .header-inner:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.4px 1.4px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 33% 60%,#fff,transparent),radial-gradient(1.6px 1.6px at 58% 30%,#fff,transparent),radial-gradient(1px 1px at 76% 70%,#fff,transparent),radial-gradient(1.3px 1.3px at 91% 40%,#fff,transparent),radial-gradient(1px 1px at 46% 85%,#fff,transparent);
+  background-size:260px 90px;animation:snow-drift 9s linear infinite}
+@keyframes snow-drift{to{background-position:40px 90px}}
+@media(prefers-reduced-motion:reduce){.site-header.is-cold.is-scrolled .header-inner:before{animation:none}}
+.site-header.is-cold .header-inner{isolation:isolate}.site-header.is-cold.is-scrolled .header-inner:before{z-index:-1}
