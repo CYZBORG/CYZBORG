@@ -1,8 +1,48 @@
 {
   "albums": [
     {
-      "id": "ssmc",
+      "id": "cold",
       "label": "NEW RELEASE • TWO-TRACK RELEASE",
+      "type": "Two-track release",
+      "titleText": "COLD SEASON",
+      "coverUrl": "/album-cold.jpg",
+      "spotifyUrl": "https://open.spotify.com/album/0cBMhnXzuEDGz1ydUa3TTf",
+      "youtubeUrl": "https://music.youtube.com/playlist?list=OLAK5uy_ntE7Gdq9x0iw74tl0Xa8UOi4hfn4duqDo",
+      "appleUrl": "https://music.apple.com/us/album/cold-season-single/6840679135",
+      "embedUrl": "https://open.spotify.com/embed/album/0cBMhnXzuEDGz1ydUa3TTf?utm_source=generator&theme=0",
+      "description": [
+        "Winter brings out a different kind of animal. The beard grows wild, the restless energy builds, and the gym becomes the place to let it loose. Heavy weights and loud music turn months of cold into something worth showing for it. Get bigger. Get a little more unhinged. Let the outside catch up with the savage underneath. Grow through the whole fucking season."
+      ],
+      "tracks": [
+        {
+          "id": "cold-1",
+          "number": "01",
+          "name": "BEARD OF WAR",
+          "spotifyUrl": "https://open.spotify.com/track/6w0nWC6lO9F5UAbi62EDRh",
+          "youtubeUrl": "https://music.youtube.com/watch?v=0LyyJwSnYf4",
+          "appleUrl": "https://music.apple.com/us/song/beard-of-war/6840679136",
+          "embedUrl": "https://open.spotify.com/embed/track/6w0nWC6lO9F5UAbi62EDRh?utm_source=generator&theme=0",
+          "description": [
+            "Grow it thick. Wear it like you fucking mean it. A glorious beard, heavy shoulders, and a warrior’s mindset built through cold days and hard training. This is a rite of passage for the savage underneath. Let it grow until the outside matches what’s been living inside."
+          ]
+        },
+        {
+          "id": "cold-2",
+          "number": "02",
+          "name": "Cabin Fever",
+          "spotifyUrl": "https://open.spotify.com/track/0mjAvdL9MPT3Zl3tJggilr",
+          "youtubeUrl": "https://music.youtube.com/watch?v=zroBrAiamUA",
+          "appleUrl": "https://music.apple.com/us/song/cabin-fever/6840679137",
+          "embedUrl": "https://open.spotify.com/embed/track/0mjAvdL9MPT3Zl3tJggilr?utm_source=generator&theme=0",
+          "description": [
+            "Dark before dinner. Pacing the floor. Getting on your own fucking nerves. Winter has you trapped inside with a brain that won’t shut up and energy that needs somewhere to go. Heavy weights, loud music, and a sweat-soaked shirt finally give you some relief. Turn it up and get this fucking winter out of you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssmc",
+      "label": "TWO-TRACK RELEASE",
       "type": "Two-track release",
       "titleText": "STRONGER. SMARTER. MORE CAPABLE.",
       "coverUrl": "/album-ssmc.jpg",
