@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Menu, X, ArrowLeft, ChevronDown, ChevronRight, User, Search, ShoppingCart } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, User, Search, ShoppingCart } from "lucide-react";
 import { products } from "@/app/products";
 import catalog from "@/app/music-data.json";
 
@@ -9,21 +9,23 @@ const EXIT_MS=240;
 type Item={label:string;href?:string;soon?:boolean;children?:Item[]};
 type Group={label:string;all?:Item;items:Item[]};
 
+// Short menu names where the full product name doesn't fit.
+const MENU_NAME:Record<string,string>={"fitness-front.png":"Strength Dept.","ssmc-front.png":"SSMC"};
 // One entry per tee design (the Core tee's two colours share a card), linked to its card in The First Drop.
 const teeId=(front:string)=>`tee-${front.replace(/\.png$/,"")}`;
 const tees=products.filter((p,i)=>products.findIndex(q=>q.name===p.name)===i)
-  .map(p=>({label:p.name.replace(/ T-Shirt$/,"").replace(/^CYZBORG /,""),front:p.front}));
+  .map(p=>({label:MENU_NAME[p.front]??p.name.replace(/ T-Shirt$/,"").replace(/^CYZBORG /,""),front:p.front}));
 
 function groupsFor(base:string):Group[]{return [
   {label:"SHOP",all:{label:"Shop All",href:`${base}#apparel`},items:[
     {label:"T-Shirts",children:tees.map(t=>({label:t.label,href:`${base}#${teeId(t.front)}`}))},
-    {label:"Hats",children:[{label:"Callsign Snapback",soon:true},{label:"Operator Snapback",soon:true}]},
+    {label:"Hats",children:[{label:"Callsign Performance Snapback",soon:true},{label:"Operator Performance Snapback",soon:true}]},
     {label:"Hoodies",soon:true},
-    {label:"Stickers",soon:true},
+    {label:"Accessories",soon:true},
   ]},
   {label:"AUDIO",items:[{label:"Latest Release",href:`${base}#music`},{label:"All Releases",href:`${base}#music`},{label:"Fan Favorite",href:`${base}#fan-favorite`}]},
   {label:"TRAIN",items:[{label:"Calorie & Macro Calculator",href:"/calculator"}]},
-  {label:"ABOUT",items:[{label:"About Us",href:`${base}#mission`},{label:"Socials & Contact",href:`${base}#join`}]},
+  {label:"ABOUT",items:[{label:"About CYZBORG",href:`${base}#mission`},{label:"About Us",soon:true},{label:"Socials & Contact",href:`${base}#join`}]},
 ];}
 
 // Small site search: tees, releases and pages.
@@ -32,7 +34,7 @@ function searchIndex(base:string){
     ...tees.map(t=>({label:t.label,kind:"T-Shirt",href:`${base}#${teeId(t.front)}`})),
     ...(catalog.albums as {titleText:string}[]).map(a=>({label:a.titleText,kind:"Release",href:`${base}#music`})),
     {label:"Calorie & Macro Calculator",kind:"Train",href:"/calculator"},
-    {label:"About Us",kind:"About",href:`${base}#mission`},
+    {label:"About CYZBORG",kind:"About",href:`${base}#mission`},
     {label:"Socials & Contact",kind:"About",href:`${base}#join`},
     {label:"Get first access",kind:"Drop 01",href:`${base}#first-access`},
   ];
@@ -111,7 +113,6 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
     <header className={`site-header ${scrolled?"is-scrolled":""}`}><div className="shell header-inner">
       <a className="brand header-wordmark" href={home} aria-label="CYZBORG home"><img className="wordmark" src="/wordmark-tight.svg" alt="CYZBORG" /></a>
       <a className="header-helmet" href={home} aria-label="CYZBORG home"><img src="/helmet.svg" alt="" width={226} height={308}/></a>
-      {!onHome?<a className="header-home" href="/"><ArrowLeft size={18} aria-hidden="true"/><span><span className="header-home-long">BACK TO </span>HOME</span></a>:
       <div className="header-right" ref={navRef}>
         <nav className="desktop-nav" aria-label="Primary"><ul className="dd-list">
           {groups.map(g=><li key={g.label} className={`dd ${drop===g.label?"is-open":""}`} onMouseEnter={()=>show(g.label)} onMouseLeave={()=>setDrop(d=>d===g.label?null:d)}>
@@ -134,7 +135,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
         </ul></nav>
         <div className="header-icons">{icons}</div>
         <button ref={trigger} className="menu-button" onClick={open} aria-label="Open menu" aria-expanded={menu} aria-controls="site-drawer"><Menu/></button>
-      </div>}
+      </div>
     </div></header>
 
     {menu&&<nav className={`xmenu ${closing?"is-closing":""}`} id="site-drawer" aria-label="Menu" role="dialog" aria-modal="true">
