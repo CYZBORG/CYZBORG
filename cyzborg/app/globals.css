@@ -1188,3 +1188,22 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 @media(min-width:1500px) and (max-width:1799px){.header-wordmark .wordmark{width:200px;height:58px}}
 .dd:first-child .dd-panel{left:-20px}
 .header-right .menu-button{margin-left:0}
+
+/* Drop cards (2026-12-01): no front/back flip on hover; the tee pops instead */
+.drop-lineup .drop-media .drop-a{transition:transform 450ms cubic-bezier(.16,1,.3,1),filter 300ms ease}
+@media(hover:hover) and (pointer:fine){.drop-lineup .drop-media:hover .drop-a{opacity:1;transform:scale(1.07) translateY(-2%);filter:drop-shadow(0 18px 28px #000c)}
+  .drop-lineup .drop-media:hover img.stack-tee.is-front{transform:scale(1.06) translateY(-2%)}}
+@media(prefers-reduced-motion:reduce){.drop-lineup .drop-media .drop-a{transition:none}}
+.dd-row.is-accent,.xmenu-subitem.is-accent{color:var(--copper)}
+
+/* Shirt viewer details */
+.sv-label{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin-bottom:8px}
+.sv-sizes ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.sv-sizes li{min-width:46px;padding:9px 10px;border:1px solid #ffffff2e;border-radius:8px;text-align:center;font:700 14px/1 var(--body);color:#fff}
+.sv-limited{font-size:15px;line-height:1.5;color:#cfcfcf}
+.sv-limited b{color:var(--copper)}
+.sv-details{display:grid;gap:0;margin:2px 0 0;width:100%;border-top:1px solid #ffffff17}
+.sv-details>div{padding:11px 0;border-bottom:1px solid #ffffff17}
+.sv-details dt{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.sv-details dd{margin:6px 0 0;font-size:15px;line-height:1.55;color:#cfcfcf}
+.sv-side{overflow-y:auto}

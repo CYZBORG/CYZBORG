@@ -1,9 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import ShirtVote from "@/components/shirt-vote";
 export type Shirt = {name:string;color:string;front:string;back:string};
-// Split viewer: the garment on the left, details, side switch and vote on the right.
+// Split viewer: the garment on the left; side switch, sizes, and fit & fabric details on the right.
+const SIZES=["S","M","L","XL","2XL","3XL"];
+// American Apparel 2001CVC Unisex CVC Tee (the Drop 01 blank).
+const DETAILS:[string,string][]=[
+ ["Fit","Unisex relaxed fit, true to size. Size up for a looser, oversized look."],
+ ["Fabric","60% combed ring-spun cotton / 40% recycled polyester. Soft, breathable, lightweight 4.6 oz jersey that holds its shape wash after wash."],
+ ["Build","Side-seamed body for a clean drape, with taped neck and shoulders that hold their shape under a barbell."],
+ ["Care","Machine wash cold, inside out. Tumble dry low. Don't iron the print."],
+];
 export default function ProductViewer({product,lead="front",onClose}:{product:Shirt;lead?:"front"|"back";onClose:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null);
  const [side,setSide]=useState<"front"|"back">(lead);
@@ -16,8 +23,9 @@ export default function ProductViewer({product,lead="front",onClose}:{product:Sh
    <h2 id="shirt-view-title">{product.name}</h2>
    <p className="sv-color">{product.color}</p>
    <div className="sv-switch" role="group" aria-label="Side">{(["front","back"] as const).map(s=><button key={s} aria-pressed={side===s} onClick={()=>setSide(s)}>{s.toUpperCase()}</button>)}</div>
-   <p className="sv-note">Final fabrics, fit, sizing, pricing and availability have not been announced.</p>
-   <ShirtVote productId={product.front.replace(/\.png$/, "")} name={`${product.name} (${product.color})`}/>
+   <div className="sv-sizes"><p className="sv-label">Sizes</p><ul aria-label="Available sizes">{SIZES.map(z=><li key={z}>{z}</li>)}</ul></div>
+   <p className="sv-limited"><b>Limited quantity.</b> Drop 01 is a small first run, January 2027.</p>
+   <dl className="sv-details">{DETAILS.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </div>
  </dialog>;
 }

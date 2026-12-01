@@ -6,7 +6,7 @@ import catalog from "@/app/music-data.json";
 
 const EXIT_MS=240;
 
-type Item={label:string;href?:string;soon?:boolean;children?:Item[]};
+type Item={label:string;href?:string;soon?:boolean;accent?:boolean;children?:Item[]};
 type Group={label:string;all?:Item;items:Item[]};
 
 // Short menu names where the full product name doesn't fit.
@@ -23,7 +23,7 @@ function groupsFor(base:string):Group[]{return [
     {label:"Hoodies",soon:true},
     {label:"Accessories",soon:true},
   ]},
-  {label:"AUDIO",items:[{label:"Latest Release",href:`${base}#music`},{label:"All Releases",href:`${base}#music`},{label:"Fan Favorite",href:`${base}#fan-favorite`}]},
+  {label:"AUDIO",items:[{label:"Latest Release",href:`${base}#music`,accent:true},{label:"All Releases",href:`${base}#music`},{label:"Fan Favorite",href:`${base}#fan-favorite`}]},
   {label:"TRAIN",items:[{label:"Calorie & Macro Calculator",href:"/calculator"}]},
   {label:"ABOUT",items:[{label:"About CYZBORG",href:`${base}#mission`},{label:"About Us",soon:true},{label:"Socials & Contact",href:`${base}#join`}]},
 ];}
@@ -123,7 +123,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
                 {g.items.map(it=><li key={it.label} onMouseEnter={()=>setFly(it.children?it.label:null)}>
                   {it.children?<button className={`dd-row ${fly===it.label?"is-on":""}`} aria-expanded={fly===it.label} onClick={()=>setFly(f=>f===it.label?null:it.label)}><span>{it.label}</span><ChevronRight size={16} aria-hidden="true"/></button>
                   :it.soon?<span className="dd-row is-soon"><span>{it.label}</span><small>Coming soon</small></span>
-                  :<a className="dd-row" href={it.href} onClick={done} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
+                  :<a className={`dd-row${it.accent?" is-accent":""}`} href={it.href} onClick={done} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
                 </li>)}
               </ul>
               {g.items.filter(it=>it.children&&fly===it.label).map(it=><ul key={it.label} className="dd-col dd-fly" aria-label={it.label}>
@@ -153,7 +153,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
                 <button className={`xmenu-subitem xmenu-subgroup ${sub===it.label?"is-on":""}`} aria-expanded={sub===it.label} onClick={()=>setSub(s=>s===it.label?null:it.label)}><span>{it.label}</span><ChevronRight size={18} aria-hidden="true"/></button>
                 {sub===it.label&&<ul className="xmenu-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="xmenu-subitem is-soon">{c.label}<small>SOON</small></span>:<a className="xmenu-subitem" href={c.href} onClick={()=>close(false)}>{c.label}</a>}</li>)}</ul>}
               </>:it.soon?<span className="xmenu-subitem is-soon">{it.label}<small>SOON</small></span>
-              :<a className="xmenu-subitem" href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}>{it.label}</a>}
+              :<a className={`xmenu-subitem${it.accent?" is-accent":""}`} href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}>{it.label}</a>}
             </li>)}
           </ul>}
         </li>)}

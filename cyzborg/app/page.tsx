@@ -16,7 +16,7 @@ import { useSiteMotion } from "@/components/site-motion";
 
 
 function Brand() {return <><img className="helmet" src="/helmet.svg" alt="" /><img className="wordmark" src="/wordmark-tight.svg" alt="CYZBORG" /></>;}
-// Shows the back first for designs whose graphic lives on the back; hover reveals the other side.
+// Shows the back first for designs whose graphic lives on the back; the viewer shows both sides.
 const BACK_FIRST=["mbfhm-front.png","ssmc-front.png","core-olive-front.png"];
 // Lineup card: a numbered spec plate. Coloured tees glow in their own colour, black tees glow Nitro.
 // Grid slots: colourways of the same tee that sit next to each other share one stacked card. Numbers follow products order.
@@ -28,22 +28,22 @@ const slots=products.reduce<{product:typeof products[number];no:string}[][]>((ac
 function Product({product,index,no}: {product:typeof products[number];index:number;no:string}) {
   const [open,setOpen]=useState(false);
   const back=BACK_FIRST.includes(product.front);
-  const [lead,other]=back?[product.back,product.front]:[product.front,product.back];
+  const lead=back?product.back:product.front;
   const dark=product.color==="Black";
   return <article id={`tee-${product.front.replace(/\.png$/,"")}`} className={`drop-card ${dark?"is-black":"is-colour"}`} style={{"--i":index,"--tint":product.tint} as CSSProperties}>
     <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${product.name}, ${product.color}, larger`}>
       <span className="drop-no" aria-hidden="true">{no}</span>
       <span className="drop-tag" aria-hidden="true"><b>{no}</b>{product.dept}</span>
-      <img className="drop-a" src={`/${lead}`} alt={`${product.color} ${product.name}, ${back?"back":"front"}`} loading="lazy"/><img className="drop-b" src={`/${other}`} alt="" aria-hidden="true" loading="lazy"/>
-      <span className="drop-flip" aria-hidden="true">{back?"Front":"Back"} ↻</span>
+      <img className="drop-a" src={`/${lead}`} alt={`${product.color} ${product.name}, ${back?"back":"front"}`} loading="lazy"/>
+      <span className="drop-flip" aria-hidden="true">View details</span>
       <span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
     </button>
-    <div className="drop-info"><h3>{product.name}</h3><p className="drop-colour"><i style={{background:product.tint}}/>{product.color}</p></div>
+    <div className="drop-info"><h3>{product.name}</h3><p className="drop-colour">{product.color}</p></div>
     {open&&<ProductViewer product={product} lead={back?"back":"front"} onClose={()=>setOpen(false)}/>}
   </article>;
 }
 // Two colourways of one tee in a single stacked card (Core tee 01 Black + 02 Heather Olive).
-// The lead tee sits in front; hovering the other tee, or tapping its colour, brings it forward.
+// The lead tee sits in front; tapping a colour brings that tee forward.
 function StackCard({items,index}: {items:{product:typeof products[number];no:string}[];index:number}) {
   const [front,setFront]=useState(0),[open,setOpen]=useState(false);
   const lead=items[front].product, first=items[0], last=items[items.length-1];
@@ -51,13 +51,13 @@ function StackCard({items,index}: {items:{product:typeof products[number];no:str
     <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${lead.name}, ${lead.color}, larger`}>
       <span className="drop-no" aria-hidden="true">{first.no}<small>/{last.no}</small></span>
       <span className="drop-tag" aria-hidden="true"><b>{first.no}/{last.no}</b>{lead.dept}</span>
-      {items.map(({product},k)=><img key={product.front} className={`stack-tee${k===front?" is-front":""}`} data-pos={k} src={`/${product.front}`} alt={k===front?`${product.color} ${product.name}, front`:""} aria-hidden={k!==front} loading="lazy" onMouseEnter={()=>setFront(k)}/>)}
-      <span className="drop-flip" aria-hidden="true">{items.length} colours</span>
+      {items.map(({product},k)=><img key={product.front} className={`stack-tee${k===front?" is-front":""}`} data-pos={k} src={`/${product.front}`} alt={k===front?`${product.color} ${product.name}, front`:""} aria-hidden={k!==front} loading="lazy"/>)}
+      <span className="drop-flip" aria-hidden="true">{items.length} colours · View details</span>
       <span className="drop-zoom" aria-hidden="true"><Maximize2 size={17}/></span>
     </button>
     <div className="drop-info"><h3>{lead.name}</h3>
       <div className="stack-colours">{items.map(({product,no},k)=><div key={product.front} className={`stack-colour${k===front?" is-front":""}`}>
-        <button type="button" className="drop-colour" aria-pressed={k===front} onClick={()=>setFront(k)}><i style={{background:product.tint}}/><b>{no}</b>{product.color}</button>
+        <button type="button" className="drop-colour" aria-pressed={k===front} onClick={()=>setFront(k)}><b>{no}</b>{product.color}</button>
       </div>)}</div>
     </div>
     {open&&<ProductViewer product={lead} lead={BACK_FIRST.includes(lead.front)?"back":"front"} onClose={()=>setOpen(false)}/>}
