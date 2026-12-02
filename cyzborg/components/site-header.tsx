@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Menu, X, ChevronDown, ChevronRight, User, Search, ShoppingCart } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, ChevronLeft, User, Search, ShoppingCart } from "lucide-react";
 import { products } from "@/app/products";
 import catalog from "@/app/music-data.json";
 
 const EXIT_MS=240;
+const SOCIALS=[["Instagram","https://instagram.com/cyzborg","/icons/instagram-pink.svg"],["TikTok","https://tiktok.com/@cyzborg","/icons/tiktok.svg"],["YouTube","https://youtube.com/@CYZBORG.Official","/icons/youtube-red.svg"],["X","https://x.com/cyzborg_","/icons/x.svg"],["Facebook","https://www.facebook.com/cyzborg.official","/icons/facebook-blue.svg"]] as const;
 
 type Item={label:string;href?:string;soon?:boolean;accent?:boolean;children?:Item[]};
 type Group={label:string;all?:Item;items:Item[]};
@@ -44,7 +45,7 @@ function searchIndex(base:string){
 export default function SiteHeader({onHome=true,current}:{onHome?:boolean;current?:"calculator"}){
   const [menu,setMenu]=useState(false),[closing,setClosing]=useState(false),[scrolled,setScrolled]=useState(false);
   const [drop,setDrop]=useState<string|null>(null),[fly,setFly]=useState<string|null>(null);
-  const [acc,setAcc]=useState<string|null>("SHOP"),[sub,setSub]=useState<string|null>(null);
+  const [acc,setAcc]=useState<string|null>(null),[sub,setSub]=useState<string|null>(null);
   const [query,setQuery]=useState("");
   const trigger=useRef<HTMLButtonElement>(null),closeBtn=useRef<HTMLButtonElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const navRef=useRef<HTMLDivElement>(null),searchRef=useRef<HTMLInputElement>(null);
@@ -54,7 +55,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
   const results=query.trim()?index.filter(r=>r.label.toLowerCase().includes(query.trim().toLowerCase())).slice(0,8):[];
   useEffect(()=>{const update=()=>setScrolled(window.scrollY>2);update();window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update);},[]);
 
-  function open(){if(timer.current)clearTimeout(timer.current);setClosing(false);setMenu(true);}
+  function open(){if(timer.current)clearTimeout(timer.current);setAcc(null);setSub(null);setClosing(false);setMenu(true);}
   function close(returnFocus=true){
     if(!menu)return;
     const done=()=>{setMenu(false);setClosing(false);if(returnFocus)trigger.current?.focus();};
@@ -148,24 +149,27 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
         <a className="xmenu-word" href={home} onClick={()=>close(false)} aria-label="CYZBORG home"><img src="/wordmark-tight.svg" alt="CYZBORG"/></a>
         <button ref={closeBtn} className="xmenu-close" onClick={()=>close()} aria-label="Close menu"><X size={30}/></button>
       </div>
-      <ul className="xmenu-links xmenu-groups">
-        {groups.map((g,i)=><li key={g.label} style={{"--i":i} as CSSProperties} className={acc===g.label?"is-open":""}>
-          <button className="xmenu-link xmenu-group" aria-expanded={acc===g.label} aria-controls={`acc-${g.label}`} onClick={()=>{setAcc(a=>a===g.label?null:g.label);setSub(null);}}>{g.label}<ChevronDown className="xmenu-chev" aria-hidden="true"/></button>
-          {acc===g.label&&<ul className="xmenu-sub" id={`acc-${g.label}`}>
-            {g.all&&<li><a className="xmenu-all" href={g.all.href} onClick={()=>close(false)}>{g.all.label}</a></li>}
-            {g.items.map(it=><li key={it.label}>
-              {it.children?<>
-                <button className={`xmenu-subitem xmenu-subgroup ${sub===it.label?"is-on":""}`} aria-expanded={sub===it.label} onClick={()=>setSub(s=>s===it.label?null:it.label)}><span>{it.label}</span><ChevronRight size={18} aria-hidden="true"/></button>
-                {sub===it.label&&<ul className="xmenu-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="xmenu-subitem is-soon">{c.label}<small>SOON</small></span>:<a className="xmenu-subitem" href={c.href} onClick={e=>{close(false);done(e);}}>{c.label}</a>}</li>)}</ul>}
-              </>:it.soon?<span className="xmenu-subitem is-soon">{it.label}<small>SOON</small></span>
-              :<a className={`xmenu-subitem${it.accent?" is-accent":""}`} href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}>{it.label}</a>}
-            </li>)}
-          </ul>}
-        </li>)}
-      </ul>
-      <div className="xmenu-foot">
-        <a className="xmenu-btn is-primary" href={`${base}#first-access`} onClick={()=>close(false)}>GET FIRST ACCESS</a>
-      </div>
+      {/* Drill-down menu: main list, then one panel per section (like 1st Phorm), with accordions for T-Shirts / Hats. */}
+      {!acc?<div className="mm-panel" key="main">
+        <ul className="mm-list">
+          {groups.map(g=><li key={g.label}><button className="mm-row" onClick={()=>{setAcc(g.label);setSub(null);}}><span>{g.label}</span><ChevronRight size={18} aria-hidden="true"/></button></li>)}
+        </ul>
+        <a className="mm-cta" href={`${base}#first-access`} onClick={()=>close(false)}>Get first access</a>
+        <div className="mm-social" aria-label="CYZBORG socials">{SOCIALS.map(([n,h,ic])=><a key={n} href={h} target="_blank" rel="noreferrer" aria-label={n}><img src={ic} alt=""/></a>)}</div>
+      </div>:groups.filter(g=>g.label===acc).map(g=><div className="mm-panel is-sub" key={g.label}>
+        <button className="mm-back" onClick={()=>{setAcc(null);setSub(null);}}><ChevronLeft size={16} aria-hidden="true"/>Main menu</button>
+        <p className="mm-title">{g.label}</p>
+        {g.all&&<a className="mm-all" href={g.all.href} onClick={()=>close(false)}>{g.all.label}</a>}
+        <ul className="mm-list">
+          {g.items.map(it=><li key={it.label}>
+            {it.children?<>
+              <button className={`mm-row ${sub===it.label?"is-on":""}`} aria-expanded={sub===it.label} onClick={()=>setSub(x=>x===it.label?null:it.label)}><span>{it.label}</span><ChevronDown size={18} aria-hidden="true"/></button>
+              {sub===it.label&&<ul className="mm-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="mm-item is-soon">{c.label}<small>Soon</small></span>:<a className="mm-item" href={c.href} onClick={e=>{close(false);done(e);}}>{c.label}</a>}</li>)}</ul>}
+            </>:it.soon?<span className="mm-row is-soon"><span>{it.label}</span><small>Soon</small></span>
+            :<a className={`mm-row${it.accent?" is-accent":""}`} href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
+          </li>)}
+        </ul>
+      </div>)}
     </nav>}
   </>;
 }
