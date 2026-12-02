@@ -1231,3 +1231,19 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 .sv-limited{font-size:14px;font-weight:500;line-height:1.6;color:#e2e4e7}
 .sv-details dt{font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff}
 .sv-details dd{font-size:14px;font-weight:500;line-height:1.65;color:#c9cdd2}
+
+/* Colour pickers: chips on the stacked card and in the viewer */
+.stack-colours{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stack-colour{flex-direction:row}
+.stack-colour .drop-colour{margin:0;padding:8px 12px;border:1px solid #ffffff2e;border-radius:8px;font:600 13px/1 var(--ui);color:#cfd3d8;background:#0e0e0e;transition:border-color 160ms ease,color 160ms ease,background 160ms ease}
+.stack-colour .drop-colour b{display:none}
+.stack-colour:not(.is-front) .drop-colour{color:#a9afb5}
+.stack-colour .drop-colour[aria-pressed=true]{border-color:var(--copper);color:#fff;background:#fb560714}
+@media(hover:hover){.stack-colour .drop-colour:hover{border-color:#ffffff66;color:#fff}}
+.sv-label span{font-weight:500;letter-spacing:0;text-transform:none;color:#cfd3d8;margin-left:4px}
+.sv-colours button{padding:10px 14px;border:1px solid #ffffff2e;border-radius:8px;background:none;color:#cfd3d8;font:600 13px/1 var(--ui);cursor:pointer;transition:border-color 160ms ease,color 160ms ease,background 160ms ease}
+.sv-colours button[aria-pressed=true]{border-color:var(--copper);color:#fff;background:#fb560714}
+@media(hover:hover){.sv-colours button:hover{border-color:#ffffff66;color:#fff}}
+.sv-colours button:focus-visible,.stack-colour .drop-colour:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.sv-colours li{min-width:0;padding:0;border:0}
+.stack-colour .drop-colour[aria-pressed=true],.sv-colours button[aria-pressed=true]{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}

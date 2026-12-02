@@ -11,7 +11,10 @@ const DETAILS:[string,string][]=[
  ["Build","Side-seamed body, taped neck and shoulders."],
  ["Care","Machine wash cold, inside out. Tumble dry low. Don't iron the print."],
 ];
-export default function ProductViewer({product,lead="front",onClose}:{product:Shirt;lead?:"front"|"back";onClose:()=>void}){
+// variants: other colourways of the same tee; picking one swaps the image and colour name in place.
+export default function ProductViewer({product:initial,variants,lead="front",onClose,onColour}:{product:Shirt;variants?:Shirt[];lead?:"front"|"back";onClose:()=>void;onColour?:(i:number)=>void}){
+ const [pick,setPick]=useState(()=>Math.max(0,variants?.findIndex(v=>v.front===initial.front)??0));
+ const product=variants?.[pick]??initial;
  const dialog=useRef<HTMLDialogElement>(null);
  const [side,setSide]=useState<"front"|"back">(lead);
  useEffect(()=>{const el=dialog.current;const prior=document.body.style.overflow;document.body.style.overflow="hidden";el?.showModal();return ()=>{document.body.style.overflow=prior;};},[]);
@@ -23,6 +26,7 @@ export default function ProductViewer({product,lead="front",onClose}:{product:Sh
    <h2 id="shirt-view-title">{product.name}</h2>
    <p className="sv-color">{product.color}</p>
    <div className="sv-switch" role="group" aria-label="Side">{(["front","back"] as const).map(s=><button key={s} aria-pressed={side===s} onClick={()=>setSide(s)}>{s.toUpperCase()}</button>)}</div>
+   {variants&&variants.length>1&&<div className="sv-sizes sv-colours"><p className="sv-label">Colour: <span>{product.color}</span></p><ul aria-label="Colours">{variants.map((v,i)=><li key={v.front}><button aria-pressed={i===pick} onClick={()=>{setPick(i);onColour?.(i);}}>{v.color}</button></li>)}</ul></div>}
    <div className="sv-sizes"><p className="sv-label">Sizes</p><ul aria-label="Available sizes">{SIZES.map(z=><li key={z}>{z}</li>)}</ul></div>
    <p className="sv-limited"><b>Limited quantity.</b> Drop 01 is a small first run, January 2027.</p>
    <dl className="sv-details">{DETAILS.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

@@ -60,7 +60,7 @@ function StackCard({items,index}: {items:{product:typeof products[number];no:str
         <button type="button" className="drop-colour" aria-pressed={k===front} onClick={()=>setFront(k)}><b>{no}</b>{product.color}</button>
       </div>)}</div>
     </div>
-    {open&&<ProductViewer product={lead} lead={BACK_FIRST.includes(lead.front)?"back":"front"} onClose={()=>setOpen(false)}/>}
+    {open&&<ProductViewer product={lead} variants={items.map(x=>x.product)} lead={BACK_FIRST.includes(lead.front)?"back":"front"} onClose={()=>setOpen(false)} onColour={setFront}/>}
   </article>;
 }
 function Collection(){
