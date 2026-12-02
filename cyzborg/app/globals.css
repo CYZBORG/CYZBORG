@@ -1284,3 +1284,19 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 .sv-sizes{width:100%}
 .sv-colours li{flex:none}
 @media(max-width:760px){.sv-sizes:not(.sv-colours) li{flex:1 1 0;min-width:0}}
+
+/* Viewer: tap the shirt to see it full size (tap again to return) */
+.sv-zoom{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:zoom-in}
+.sv-stage.is-zoom .sv-zoom{cursor:zoom-out}
+.sv-stage .sv-switch{z-index:3}
+.shirt-viewer[open]:has(.sv-stage.is-zoom) .sv-side{visibility:hidden}
+.sv-stage.is-zoom{position:absolute;inset:0;z-index:4;background:#141414}
+.sv-stage.is-zoom img{inset:3% 3% 11%;width:94%;height:86%}
+.shirt-viewer[open]:has(.sv-stage.is-zoom) .sv-close{z-index:5;visibility:visible}
+@media(max-width:760px){.sv-stage.is-zoom img{inset:2% 2% 12%;width:96%;height:86%}}
+
+/* Phones: menu on the left, Search + Cart flush right */
+@media(max-width:767px){
+.header-right .menu-button{order:-1;margin-left:-8px}
+.header-icons{margin-left:auto;margin-right:-6px;gap:0}
+}

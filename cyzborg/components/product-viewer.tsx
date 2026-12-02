@@ -17,9 +17,11 @@ export default function ProductViewer({product:initial,variants,lead="front",onC
  const product=variants?.[pick]??initial;
  const dialog=useRef<HTMLDialogElement>(null);
  const [side,setSide]=useState<"front"|"back">(lead);
+ const [zoom,setZoom]=useState(false);
  useEffect(()=>{const el=dialog.current;const prior=document.body.style.overflow;document.body.style.overflow="hidden";el?.showModal();el?.querySelector<HTMLButtonElement>(".sv-close")?.focus({preventScroll:true,focusVisible:false} as FocusOptions);return ()=>{document.body.style.overflow=prior;};},[]);
  return <dialog ref={dialog} className="shirt-viewer" onClose={onClose} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}} aria-labelledby="shirt-view-title">
-  <div className="sv-stage">{(["front","back"] as const).map(s=><img key={s} src={`/${product[s]}`} alt={`${product.name}, ${product.color}, ${s}`} className={side===s?"is-on":""} aria-hidden={side!==s}/>)}
+  <div className={`sv-stage${zoom?" is-zoom":""}`}>
+   <button type="button" className="sv-zoom" onClick={()=>setZoom(z=>!z)} aria-label={zoom?"Show details":`View the ${side} larger`} aria-pressed={zoom}/>{(["front","back"] as const).map(s=><img key={s} src={`/${product[s]}`} alt={`${product.name}, ${product.color}, ${s}`} className={side===s?"is-on":""} aria-hidden={side!==s}/>)}
    <div className="sv-switch" role="group" aria-label="Side">{(["front","back"] as const).map(s=><button key={s} aria-pressed={side===s} onClick={()=>setSide(s)}>{s.toUpperCase()}</button>)}</div></div>
   <div className="sv-side">
    <button className="viewer-close sv-close" onClick={()=>dialog.current?.close()} aria-label="Close shirt viewer"><X/></button>
