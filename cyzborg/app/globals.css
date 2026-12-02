@@ -1247,3 +1247,40 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 .sv-colours button:focus-visible,.stack-colour .drop-colour:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 .sv-colours li{min-width:0;padding:0;border:0}
 .stack-colour .drop-colour[aria-pressed=true],.sv-colours button[aria-pressed=true]{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
+
+/* Viewer fits without scrolling (2026-12-01): Front/Back sits on the image; tighter info column */
+.sv-stage .sv-switch{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;margin:0;padding:4px;gap:4px;border-radius:999px;background:#000b;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sv-stage .sv-switch button{min-height:36px;padding:0 18px}
+.sv-stage img{inset:5% 6% 13%;width:88%;height:82%}
+.shirt-viewer[open]{height:min(780px,calc(100dvh - 32px))}
+.sv-side{overflow:hidden;gap:11px;padding:44px 34px 26px;justify-content:center}
+.sv-side h2{font-size:clamp(26px,2.4vw,36px)}
+.sv-color{margin-top:-6px}
+.sv-label{margin-bottom:7px}
+.sv-sizes li{padding:8px 9px;min-width:42px}
+.sv-colours button{padding:9px 12px}
+.sv-limited{font-size:13.5px;line-height:1.5}
+.sv-details>div{padding:8px 0}
+.sv-details dd{margin-top:4px;font-size:13.5px;line-height:1.5}
+@media(max-height:820px) and (min-width:761px){.sv-side{padding:38px 30px 20px;gap:9px}.sv-details>div{padding:6px 0}.sv-details dd{font-size:13px}}
+/* phones: image on top at a fixed share, compact info under it */
+@media(max-width:760px){
+.shirt-viewer[open]{grid-template-rows:minmax(150px,1fr) auto;overflow:hidden}
+.sv-stage img{inset:4% 6% 16%;width:88%;height:80%}
+.sv-stage .sv-switch{bottom:10px}.sv-stage .sv-switch button{min-height:32px;padding:0 14px;font-size:12px}
+.sv-side{padding:14px 16px 14px;gap:8px;overflow:hidden}
+.sv-side h2{font-size:21px;padding-right:44px}
+.sv-tag{font-size:10px}.sv-color{font-size:14px;margin-top:-4px}
+.sv-label{font-size:11px;margin-bottom:5px}
+.sv-sizes ul{gap:5px}.sv-sizes li{min-width:0;flex:1;padding:7px 0;font-size:12px}
+.sv-colours button{padding:7px 10px;font-size:12px}
+.sv-limited{font-size:12.5px;line-height:1.45}
+.sv-details{grid-template-columns:1fr 1fr;column-gap:14px}
+.sv-details>div{padding:6px 0}
+.sv-details dt{font-size:10.5px}.sv-details dd{font-size:12px;line-height:1.42;margin-top:3px}
+.sv-close{top:10px;right:10px}
+}
+@media(max-width:760px) and (max-height:700px){.sv-side{gap:6px;padding-top:10px}.sv-tag{display:none}.sv-details>div{padding:4px 0}.sv-limited{font-size:12px}}
+.sv-sizes{width:100%}
+.sv-colours li{flex:none}
+@media(max-width:760px){.sv-sizes:not(.sv-colours) li{flex:1 1 0;min-width:0}}
