@@ -4,6 +4,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+// iOS address-bar show/hide resizes the viewport; don't recalculate on that alone.
+ScrollTrigger.config({ignoreMobileResize:true});
 
 const EXPO = "expo.out";
 
@@ -25,7 +27,19 @@ export function useSiteMotion(root:RefObject<HTMLElement|null>){
       // Reduced motion: no movement, but the System pillars still switch on as you reach them.
       mm.add("(prefers-reduced-motion: reduce)",()=>systemRail(true));
     },root);
-    return ()=>ctx.revert();
+    // Re-measure trigger positions whenever the page height changes (images, fonts, the music
+    // section switching to its phone layout). Without this, iOS can leave content hidden until
+    // the very bottom of the page is reached.
+    let t:ReturnType<typeof setTimeout>|null=null;
+    const refresh=()=>{if(t)clearTimeout(t);t=setTimeout(()=>ScrollTrigger.refresh(),120);};
+    const ro=new ResizeObserver(refresh);ro.observe(document.body);
+    window.addEventListener("load",refresh);
+    document.fonts?.ready.then(refresh).catch(()=>{});
+    // Safety net: anything on screen that is still hidden after a moment is faded in directly.
+    const io=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;const el=e.target as HTMLElement;
+      setTimeout(()=>{if(+getComputedStyle(el).opacity<0.05)gsap.to(el,{opacity:1,y:0,scale:1,filter:"none",clipPath:"none",duration:.45,ease:"power2.out",overwrite:true});},700);}},{threshold:0.15});
+    document.querySelectorAll(".rp-art,.drop-card,.network-links>a,.disco-card,.category").forEach(el=>io.observe(el));
+    return ()=>{io.disconnect();ro.disconnect();window.removeEventListener("load",refresh);if(t)clearTimeout(t);ctx.revert();};
   },[root]);
 }
 
