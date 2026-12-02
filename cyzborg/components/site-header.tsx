@@ -86,7 +86,12 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
   },[drop]);
   const show=(id:string|null)=>{setDrop(id);setFly(null);};
   const toggle=(id:string)=>show(drop===id?null:id);
-  const done=()=>{setDrop(null);setQuery("");};
+  const done=(e?:{currentTarget:EventTarget})=>{
+    setDrop(null);setQuery("");
+    const href=(e?.currentTarget as HTMLAnchorElement|undefined)?.getAttribute?.("href")||"";
+    const m=href.match(/#(tee-[\w-]+)$/);
+    if(m&&onHome)setTimeout(()=>window.dispatchEvent(new CustomEvent("cyz-open-tee",{detail:m[1]})),0);
+  };
 
   const firstAccess=<a className="hp-btn" href={`${base}#first-access`} onClick={done}>Get first access</a>;
   const icons=<>
@@ -99,7 +104,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
       {drop==="search"&&<div className="hp hp-search" role="search">
         <label className="sr-only" htmlFor="site-search">Search CYZBORG</label>
         <input id="site-search" ref={searchRef} type="search" placeholder="Search shirts, music, pages" value={query} onChange={e=>setQuery(e.target.value)} autoComplete="off"/>
-        {query.trim()&&(results.length?<ul className="hp-results">{results.map(r=><li key={r.kind+r.label}><a href={r.href} onClick={done}><span>{r.label}</span><small>{r.kind}</small></a></li>)}</ul>:<p className="hp-text">No matches for “{query.trim()}”.</p>)}
+        {query.trim()&&(results.length?<ul className="hp-results">{results.map(r=><li key={r.kind+r.label}><a href={r.href} onClick={e=>done(e)}><span>{r.label}</span><small>{r.kind}</small></a></li>)}</ul>:<p className="hp-text">No matches for “{query.trim()}”.</p>)}
       </div>}
     </div>
     <div className={`hi ${drop==="cart"?"is-open":""}`}>
@@ -128,7 +133,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
               </ul>
               {g.items.filter(it=>it.children&&fly===it.label).map(it=><ul key={it.label} className="dd-col dd-fly" aria-label={it.label}>
                 <li className="dd-fly-head">{it.label}</li>
-                {it.children!.map(c=><li key={c.label}>{c.soon?<span className="dd-row is-soon"><span>{c.label}</span><small>Coming soon</small></span>:<a className="dd-row" href={c.href} onClick={done}><span>{c.label}</span></a>}</li>)}
+                {it.children!.map(c=><li key={c.label}>{c.soon?<span className="dd-row is-soon"><span>{c.label}</span><small>Coming soon</small></span>:<a className="dd-row" href={c.href} onClick={e=>done(e)}><span>{c.label}</span></a>}</li>)}
               </ul>)}
             </div>}
           </li>)}
@@ -151,7 +156,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
             {g.items.map(it=><li key={it.label}>
               {it.children?<>
                 <button className={`xmenu-subitem xmenu-subgroup ${sub===it.label?"is-on":""}`} aria-expanded={sub===it.label} onClick={()=>setSub(s=>s===it.label?null:it.label)}><span>{it.label}</span><ChevronRight size={18} aria-hidden="true"/></button>
-                {sub===it.label&&<ul className="xmenu-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="xmenu-subitem is-soon">{c.label}<small>SOON</small></span>:<a className="xmenu-subitem" href={c.href} onClick={()=>close(false)}>{c.label}</a>}</li>)}</ul>}
+                {sub===it.label&&<ul className="xmenu-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="xmenu-subitem is-soon">{c.label}<small>SOON</small></span>:<a className="xmenu-subitem" href={c.href} onClick={e=>{close(false);done(e);}}>{c.label}</a>}</li>)}</ul>}
               </>:it.soon?<span className="xmenu-subitem is-soon">{it.label}<small>SOON</small></span>
               :<a className={`xmenu-subitem${it.accent?" is-accent":""}`} href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}>{it.label}</a>}
             </li>)}

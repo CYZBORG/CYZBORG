@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState, type CSSProperties } from "react";
+import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Play, Mail, Check, LoaderCircle, ArrowUpRight, Maximize2 } from "lucide-react";
 
 import Music from "@/components/music";
@@ -25,8 +25,18 @@ const slots=products.reduce<{product:typeof products[number];no:string}[][]>((ac
   if(prev&&prev[0].product.name===product.name)prev.push(item);else acc.push([item]);
   return acc;
 },[]);
+// Opens a card's detail view when the URL points at it (#tee-<front>), e.g. from the Shop menu.
+function useOpenFromHash(id:string,open:()=>void){
+  useEffect(()=>{
+    const check=()=>{if(location.hash==="#"+id)open();};
+    const direct=(e:Event)=>{if((e as CustomEvent).detail===id)open();};
+    check();window.addEventListener("hashchange",check);window.addEventListener("cyz-open-tee",direct);
+    return()=>{window.removeEventListener("hashchange",check);window.removeEventListener("cyz-open-tee",direct);};
+  },[id]);// eslint-disable-line react-hooks/exhaustive-deps
+}
 function Product({product,index,no}: {product:typeof products[number];index:number;no:string}) {
   const [open,setOpen]=useState(false);
+  useOpenFromHash(`tee-${product.front.replace(/\.png$/,"")}`,()=>setOpen(true));
   const back=BACK_FIRST.includes(product.front);
   const lead=back?product.back:product.front;
   const dark=product.color==="Black";
@@ -47,6 +57,7 @@ function Product({product,index,no}: {product:typeof products[number];index:numb
 function StackCard({items,index}: {items:{product:typeof products[number];no:string}[];index:number}) {
   const [front,setFront]=useState(0),[open,setOpen]=useState(false);
   const lead=items[front].product, first=items[0], last=items[items.length-1];
+  useOpenFromHash(`tee-${first.product.front.replace(/\.png$/,"")}`,()=>{setFront(0);setOpen(true);});
   return <article id={`tee-${first.product.front.replace(/\.png$/,"")}`} className="drop-card is-stack" style={{"--i":index,"--tint":items[1].product.tint} as CSSProperties}>
     <button className="drop-media" onClick={()=>setOpen(true)} aria-label={`View front and back of ${lead.name}, ${lead.color}, larger`}>
       <span className="drop-no" aria-hidden="true">{first.no}<small>/{last.no}</small></span>
