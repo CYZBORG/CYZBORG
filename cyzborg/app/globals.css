@@ -1337,3 +1337,5 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 img[src="/icons/x.svg"]{filter:invert(1)}
 .xmenu-word img{height:34px;width:auto}
 .music-anchor{position:absolute;top:0;left:0;width:1px;height:1px}#music{position:relative}
+/* Dropdowns and icon panels start exactly at the header bar's bottom edge */
+.dd-panel{padding-top:22.5px}.hp{top:calc(100% + 17.5px)}.dd-col,.hp{border-top-color:transparent}
