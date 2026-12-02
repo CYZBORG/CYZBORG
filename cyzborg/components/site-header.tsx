@@ -24,9 +24,9 @@ function groupsFor(base:string):Group[]{return [
     {label:"Hoodies",soon:true},
     {label:"Accessories",soon:true},
   ]},
-  {label:"AUDIO",items:[{label:"Latest Release",href:`${base}#music`,accent:true},{label:"All Releases",href:`${base}#music`},{label:"Fan Favorite",href:`${base}#fan-favorite`}]},
+  {label:"AUDIO",items:[{label:"Latest Release",href:`${base}#latest`,accent:true},{label:"All Releases",href:`${base}#music`},{label:"Fan Favorite",href:`${base}#fan-favorite`}]},
   {label:"TRAIN",items:[{label:"Calorie & Macro Calculator",href:"/calculator"}]},
-  {label:"ABOUT",items:[{label:"About CYZBORG",href:`${base}#mission`},{label:"About Us",soon:true},{label:"Socials & Contact",href:`${base}#join`}]},
+  {label:"ABOUT",items:[{label:"About CYZBORG",href:`${base}#mission`},{label:"Socials & Contact",href:`${base}#join`},{label:"About Us",soon:true}]},
 ];}
 
 // Small site search: tees, releases and pages.
@@ -92,6 +92,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
     const href=(e?.currentTarget as HTMLAnchorElement|undefined)?.getAttribute?.("href")||"";
     const m=href.match(/#(tee-[\w-]+)$/);
     if(m&&onHome)setTimeout(()=>window.dispatchEvent(new CustomEvent("cyz-open-tee",{detail:m[1]})),0);
+    if(onHome&&href.endsWith("#latest"))setTimeout(()=>window.dispatchEvent(new Event("cyz-latest")),0);
   };
 
   const firstAccess=<a className="hp-btn" href={`${base}#first-access`} onClick={done}>Get first access</a>;
@@ -129,7 +130,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
                 {g.items.map(it=><li key={it.label} onMouseEnter={()=>setFly(it.children?it.label:null)}>
                   {it.children?<button className={`dd-row ${fly===it.label?"is-on":""}`} aria-expanded={fly===it.label} onClick={()=>setFly(f=>f===it.label?null:it.label)}><span>{it.label}</span><ChevronRight size={16} aria-hidden="true"/></button>
                   :it.soon?<span className="dd-row is-soon"><span>{it.label}</span><small>Coming soon</small></span>
-                  :<a className={`dd-row${it.accent?" is-accent":""}`} href={it.href} onClick={done} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
+                  :<a className={`dd-row${it.accent?" is-accent":""}`} href={it.href} onClick={e=>done(e)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
                 </li>)}
               </ul>
               {g.items.filter(it=>it.children&&fly===it.label).map(it=><ul key={it.label} className="dd-col dd-fly" aria-label={it.label}>
@@ -166,7 +167,7 @@ export default function SiteHeader({onHome=true,current}:{onHome?:boolean;curren
               <button className={`mm-row ${sub===it.label?"is-on":""}`} aria-expanded={sub===it.label} onClick={()=>setSub(x=>x===it.label?null:it.label)}><span>{it.label}</span><ChevronDown size={18} aria-hidden="true"/></button>
               {sub===it.label&&<ul className="mm-nest">{it.children.map(c=><li key={c.label}>{c.soon?<span className="mm-item is-soon">{c.label}<small>Soon</small></span>:<a className="mm-item" href={c.href} onClick={e=>{close(false);done(e);}}>{c.label}</a>}</li>)}</ul>}
             </>:it.soon?<span className="mm-row is-soon"><span>{it.label}</span><small>Soon</small></span>
-            :<a className={`mm-row${it.accent?" is-accent":""}`} href={it.href} onClick={()=>close(false)} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
+            :<a className={`mm-row${it.accent?" is-accent":""}`} href={it.href} onClick={e=>{close(false);done(e);}} aria-current={it.href==="/calculator"&&current==="calculator"?"page":undefined}><span>{it.label}</span></a>}
           </li>)}
         </ul>
       </div>)}

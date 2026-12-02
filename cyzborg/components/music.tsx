@@ -121,8 +121,18 @@ function PhoneRow({release,isNew,onOpen}:{release:Release;isNew:boolean;onOpen:(
     <ChevronDown className="rl-chev" size={22} aria-hidden="true"/>
   </button>;
 }
+// "Latest Release" in the menu (#latest, or a cyz-latest event on repeat clicks) resets to the newest release.
+function useLatest(reset:()=>void){
+  useEffect(()=>{
+    const check=()=>{if(location.hash==="#latest")reset();};
+    // Arriving from another page: wait for the page to settle, then land on the release.
+    if(location.hash==="#latest"){reset();const land=()=>document.getElementById("music")?.scrollIntoView({behavior:"instant" as ScrollBehavior});setTimeout(land,350);setTimeout(land,1200);}window.addEventListener("hashchange",check);window.addEventListener("cyz-latest",reset);
+    return()=>{window.removeEventListener("hashchange",check);window.removeEventListener("cyz-latest",reset);};
+  },[]);// eslint-disable-line react-hooks/exhaustive-deps
+}
 function ReleaseList(){
   const [open,setOpen]=useState(0);
+  useLatest(()=>setOpen(0));
   const [showOlder,setShowOlder]=useState(false);
   const items=useRef<(HTMLElement|null)[]>([]);
   const anchor=useRef<{i:number;top:number}|null>(null);
@@ -173,6 +183,7 @@ function BoardFeature({release:x,on}:{release:Release;on:boolean}){
 // Tablets: featured release card beside a scrollable list of every release.
 function ReleaseBoard(){
   const [sel,setSel]=useState(0);
+  useLatest(()=>setSel(0));
   return <div className="rb">
     {/* Every release is laid out in the same cell, so the card is always as tall as the tallest one (PSYCHOTIC Dancing) and never changes size. */}
     <div className="rb-stack">
@@ -191,7 +202,7 @@ export default function Music(){
   useEffect(()=>{const m=window.matchMedia(PHONE);const u=()=>setPhone(m.matches);u();m.addEventListener("change",u);return()=>m.removeEventListener("change",u);},[]);
   const count=releases.length;
   return <>
-    <section id="music" className="music-catalog section-block">
+    <section id="music" className="music-catalog section-block"><span id="latest" className="music-anchor" aria-hidden="true"/>
       <img className="music-brand-art" src="/detailed-helmet.svg" alt="" aria-hidden="true" loading="lazy"/>
       <div className="shell">
         <header className="audio-head">

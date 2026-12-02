@@ -1336,3 +1336,4 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 @media(prefers-reduced-motion:reduce){.mm-panel,.mm-nest{animation:none}}
 img[src="/icons/x.svg"]{filter:invert(1)}
 .xmenu-word img{height:34px;width:auto}
+.music-anchor{position:absolute;top:0;left:0;width:1px;height:1px}#music{position:relative}
