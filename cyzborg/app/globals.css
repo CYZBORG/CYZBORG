@@ -1207,3 +1207,27 @@ a.xmenu-subitem[aria-current=page]{color:var(--copper)}
 .sv-details dt{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
 .sv-details dd{margin:6px 0 0;font-size:15px;line-height:1.55;color:#cfcfcf}
 .sv-side{overflow-y:auto}
+
+/* Clean UI type (2026-12-01): Montserrat for menus, header icons and shirt details, like 1st Phorm */
+:root{--ui:"Montserrat",system-ui,sans-serif}
+.dd-trigger{font:700 14px/1 var(--ui);letter-spacing:.06em}
+.dd-row{font:500 15px/1.3 var(--ui);letter-spacing:0;color:#fff}
+.dd-all{font:700 15px/1.2 var(--ui)}
+.dd-fly-head{font:700 12px/1 var(--ui);letter-spacing:.08em;color:#fff}
+.dd-row small{font:600 10px/1 var(--ui);letter-spacing:.06em}
+.header-icon{font:600 11px/1 var(--ui);letter-spacing:0}
+.hp-title{font:700 15px/1.3 var(--ui)}
+.hp-text,.hp-btn,.hp-results a{font-family:var(--ui)}
+.hp-results a{font-weight:500;font-size:14px}
+.xmenu-all,.xmenu-subitem{font-family:var(--ui);font-weight:500;letter-spacing:0}
+.xmenu-all{font-weight:700}
+/* shirt viewer */
+.sv-tag,.sv-color,.sv-label,.sv-sizes li,.sv-limited,.sv-details dt,.sv-details dd,.sv-switch button{font-family:var(--ui)}
+.sv-tag{font-size:11px;font-weight:700;letter-spacing:.1em}
+.sv-color{font-size:16px;font-weight:500;color:#cfd3d8}
+.sv-switch button{font-size:13px;font-weight:700;letter-spacing:.06em}
+.sv-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff}
+.sv-sizes li{font-size:13px;font-weight:600}
+.sv-limited{font-size:14px;font-weight:500;line-height:1.6;color:#e2e4e7}
+.sv-details dt{font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff}
+.sv-details dd{font-size:14px;font-weight:500;line-height:1.65;color:#c9cdd2}
