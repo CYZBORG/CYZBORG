@@ -21,3 +21,8 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+# Email signature images: let mail apps keep them for 30 days
+[[headers]]
+  for = "/email-*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
